@@ -100,6 +100,8 @@ setup_links() {
 	[ -f ~/.config/karabiner/assets/complex_modifications/custom-capslock.json ] || ln -s $(PWD)/karabiner/custom-capslock.json ~/.config/karabiner/assets/complex_modifications/custom-capslock.json
 	[ -f ~/.config/karabiner/assets/complex_modifications/keychron-k6.json ] || ln -s $(PWD)/karabiner/keychron-k6.json ~/.config/karabiner/assets/complex_modifications/keychron-k6.json
 	[ -f ~/.config/herdr/config.toml ] || ln -s $(PWD)/herdr/config.toml ~/.config/herdr/
+	mkdir -p ~/.config/hledger
+	[ -f ~/.config/hledger/hledger.conf ] || ln -s $(PWD)/hledger/hledger.conf ~/.config/hledger/hledger.conf
 
     message "success" "links setup"
 }
@@ -136,6 +138,7 @@ clean() {
 	rm -rf ~/.config/kitty
 	rm -rf ~/.config/nvim
 	rm -f ~/.config/starship.toml
+	rm -f ~/.config/hledger/hledger.conf
 	rm -f ~/Library/Application\ Support/espanso/match/base.yml
 
     message "success" "cleaned up"
